@@ -1,3 +1,15 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/buy",
+      "destination": "/inventory",
+      "permanent": true
+    },
+    {
+      "source": "/rent",
+      "destination": "/inventory",
+      "permanent": true
+    }
+  ]
 }
