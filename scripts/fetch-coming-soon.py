@@ -146,6 +146,8 @@ def main():
 
     if len(vehicles) < 3:
         preview = clean(soup.get_text(" ", strip=True)[:700])
+        print("DEBUG STOCK LINKS:", [(a.get("href"), clean(a.get_text(" ", strip=True)), a.get("title"), [(im.get("src"), im.get("alt")) for im in a.find_all("img")]) for a in soup.find_all("a", href=True) if "/stock-specs/" in a.get("href", "")][:40])
+        print("DEBUG STOCK IMAGES:", [img.attrs for img in soup.find_all("img") if "/stock_images/" in (img.get("src") or "")][:40])
         print("DEBUG IMAGE COUNT:", len(soup.find_all("img")))
         print("DEBUG IMAGE EXAMPLES:", [(img.attrs, clean(img.parent.get_text(" ", strip=True))[:250]) for img in soup.find_all("img")[:15]])
         detail_anchor = next((a for a in soup.find_all("a", href=True) if "/stock-specs/" in a.get("href", "")), None)
