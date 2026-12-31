@@ -146,6 +146,17 @@ def main():
 
     if len(vehicles) < 3:
         preview = clean(soup.get_text(" ", strip=True)[:700])
+        print("DEBUG IMAGE COUNT:", len(soup.find_all("img")))
+        print("DEBUG IMAGE EXAMPLES:", [(img.attrs, clean(img.parent.get_text(" ", strip=True))[:250]) for img in soup.find_all("img")[:15]])
+        detail_anchor = next((a for a in soup.find_all("a", href=True) if "/stock-specs/" in a.get("href", "")), None)
+        if detail_anchor:
+            detail_url = urljoin(SOURCE_URL, detail_anchor["href"])
+            print("DEBUG DETAIL URL:", detail_url, "ROBOTS:", allowed_by_robots(detail_url))
+            if allowed_by_robots(detail_url):
+                detail_response = requests.get(detail_url, headers=HEADERS, timeout=30)
+                detail_soup = BeautifulSoup(detail_response.text, "html.parser")
+                print("DEBUG DETAIL TEXT:", clean(detail_soup.get_text(" ", strip=True))[:2500])
+                print("DEBUG DETAIL IMAGES:", [img.attrs for img in detail_soup.find_all("img")[:20]])
         print("DEBUG FORMS:", [(form.get("action"), form.get("method"), [(x.get("name"), x.get("value")) for x in form.find_all(["input", "select"])]) for form in soup.find_all("form")])
         print("DEBUG LINKS:", [urljoin(SOURCE_URL, a.get("href", "")) for a in soup.find_all("a", href=True) if any(term in a.get("href", "").lower() for term in ("stock", "search", ".php", "location"))][:100])
         for script_tag in soup.find_all("script", src=True):
