@@ -115,19 +115,22 @@ def main():
 
     soup = BeautifulSoup(response.text, "html.parser")
     candidates = []
-    for node in soup.find_all(["article", "li"]):
-        if node.find("img"):
-            candidates.append(node)
     for img in soup.find_all("img"):
         node = img
-        for _ in range(5):
+        chosen = None
+        for _ in range(9):
             if not getattr(node, "parent", None):
                 break
             node = node.parent
-            if node.name in ("article", "li"):
+            if node.name not in ("article", "li", "div", "section"):
+                continue
+            card_text = clean(node.get_text(" ", strip=True))
+            has_link = node.find("a", href=True) is not None
+            if has_link and 30 <= len(card_text) <= 900:
+                chosen = node
                 break
-        if node and node not in candidates:
-            candidates.append(node)
+        if chosen is not None and chosen not in candidates:
+            candidates.append(chosen)
 
     vehicles, seen = [], set()
     for node in candidates:
