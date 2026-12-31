@@ -156,7 +156,11 @@ def main():
                 detail_response = requests.get(detail_url, headers=HEADERS, timeout=30)
                 detail_soup = BeautifulSoup(detail_response.text, "html.parser")
                 print("DEBUG DETAIL TEXT:", clean(detail_soup.get_text(" ", strip=True))[:2500])
-                print("DEBUG DETAIL IMAGES:", [img.attrs for img in detail_soup.find_all("img")[:20]])
+                detail_imgs = detail_soup.find_all("img")
+                print("DEBUG DETAIL IMAGE COUNT:", len(detail_imgs))
+                print("DEBUG DETAIL IMAGES:", [img.attrs for img in detail_imgs])
+                print("DEBUG DETAIL TABLES:", [[clean(cell.get_text(" ", strip=True)) for cell in row.find_all(["th", "td"])] for table in detail_soup.find_all("table") for row in table.find_all("tr")][:100])
+                print("DEBUG DETAIL SPECS:", [(node.name, node.get("id"), node.get("class"), clean(node.get_text(" ", strip=True))[:300]) for node in detail_soup.find_all(["div", "li", "p", "span"]) if any(term in clean(node.get_text(" ", strip=True)).lower() for term in ("mileage", "odometer", "colour", "color", "year", "grade"))][:80])
         print("DEBUG FORMS:", [(form.get("action"), form.get("method"), [(x.get("name"), x.get("value")) for x in form.find_all(["input", "select"])]) for form in soup.find_all("form")])
         print("DEBUG LINKS:", [urljoin(SOURCE_URL, a.get("href", "")) for a in soup.find_all("a", href=True) if any(term in a.get("href", "").lower() for term in ("stock", "search", ".php", "location"))][:100])
         for script_tag in soup.find_all("script", src=True):
