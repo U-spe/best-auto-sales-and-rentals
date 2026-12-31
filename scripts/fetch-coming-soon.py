@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Fetch public BE FORWARD stocklist metadata for the Best Auto coming-soon feed.
+"""Fetch public vehicle listings from CSO Japan's Guyana stock page.
 
-Images are referenced by their original source URLs and are not copied/re-hosted.
-The script checks robots.txt, uses a descriptive user agent, and fails closed on
-blocking/markup changes so an empty feed never replaces a valid previous feed.
+Respects robots.txt and fails closed on access challenges or uncertain markup.
+Images remain hosted by CSO Japan and are referenced by URL.
 """
-import json, os, re
+import json
+import os
+import re
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlparse
 from urllib.robotparser import RobotFileParser
@@ -13,122 +14,148 @@ from urllib.robotparser import RobotFileParser
 import requests
 from bs4 import BeautifulSoup
 
-SOURCE_URL = "https://www.beforward.jp/stocklist/steering=Right/view_cnt=25/page=1/sortkey=a/from_stocklist=1/kmode=and/"
+SOURCE_URL = "https://new.csojapan.com/stock-location/guyana.html"
+SOURCE_NAME = "CSO Japan"
 USER_AGENT = "BestAutoInventoryBot/1.0 (+https://github.com/U-spe/best-auto-sales-and-rentals)"
 OUT = "data/coming-soon.json"
+HEADERS = {"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9"}
 
 def allowed_by_robots(url):
     robots_url = urljoin(url, "/robots.txt")
-    response = requests.get(robots_url, headers={"User-Agent": USER_AGENT}, timeout=25)
+    response = requests.get(robots_url, headers=HEADERS, timeout=25)
     response.raise_for_status()
     parser = RobotFileParser()
     parser.set_url(robots_url)
     parser.parse(response.text.splitlines())
     return parser.can_fetch(USER_AGENT, url)
 
-def clean_text(node):
-    return re.sub(r"\s+", " ", node.get_text(" ", strip=True)).strip()
+def clean(value):
+    return re.sub(r"\s+", " ", value or "").strip()
 
-def parse_listing(container):
-    text = clean_text(container)
-    ref_match = re.search(r"Ref\s*No\.?\s*([A-Z0-9]+)", text, re.I)
-    if not ref_match:
+def get_image(img):
+    raw = img.get("data-src") or img.get("data-lazy-src") or img.get("data-original") or img.get("src")
+    if not raw and img.get("srcset"):
+        raw = img["srcset"].split(",")[0].strip().split(" ")[0]
+    if not raw:
+        return ""
+    url = urljoin(SOURCE_URL, raw.strip())
+    if urlparse(url).scheme not in ("http", "https"):
+        return ""
+    if any(x in url.lower() for x in ("logo", "icon", "flag", "placeholder", "blank.gif", "avatar")):
+        return ""
+    return url
+
+def first_match(text, patterns):
+    for pattern in patterns:
+        match = re.search(pattern, text, re.I)
+        if match:
+            return clean(match.group(1)).strip(" :-|,")
+    return ""
+
+def parse_card(node):
+    text = clean(node.get_text(" ", strip=True))
+    if len(text) < 12:
         return None
-    ref = ref_match.group(1)
-    mileage = re.search(r"Mileage\s*([0-9,]+\s*km)", text, re.I)
-    year = re.search(r"Year\s*(\d{4})(?:/\d{1,2})?", text, re.I)
-    color = re.search(r"Color\s*([A-Za-z][A-Za-z /-]{1,24}?)(?=\s+(?:Drive|Doors|Auction|Engine|Location|$))", text, re.I)
-    title_node = None
-    for node in container.find_all(["a", "h2", "h3", "strong"]):
-        candidate = clean_text(node)
-        if re.search(r"\b(19|20)\d{2}\s+[A-Z]", candidate) and len(candidate) > 12:
-            title_node = node
-            break
-    title = clean_text(title_node) if title_node else ""
-    if not title:
-        match = re.search(r"((?:19|20)\d{2}\s+[A-Z][A-Z0-9 &-]{3,100})", text)
-        title = match.group(1).strip() if match else ""
-    title = re.sub(r"\s+(?:Check out the VIDEO.*|Already at .*|Mombasa Local Stock.*)$", "", title, flags=re.I).strip()
-    title_match = re.match(r"((?:19|20)\d{2})\s+([A-Z][A-Z0-9-]*)\s*(.*)", title, re.I)
-    if title_match:
-        listing_year, make, model = title_match.groups()
-        model = model.strip(" -") or "Model details on source listing"
-        year_value = year.group(1) if year else listing_year
-    else:
-        make, model, year_value = "Vehicle", title or "View source listing", year.group(1) if year else "Not listed"
     images = []
-    for img in container.find_all("img"):
-        src = img.get("data-src") or img.get("data-original") or img.get("data-lazy-src") or img.get("src")
-        if not src:
-            continue
-        src = urljoin(SOURCE_URL, src.strip())
-        if urlparse(src).netloc and any(x in src.lower() for x in ("logo", "icon", "flag", "placeholder", "blank.gif")):
-            continue
-        if src.startswith("https://") and src not in images:
-            images.append(src)
+    for img in node.find_all("img"):
+        url = get_image(img)
+        if url and url not in images:
+            images.append(url)
     if not images:
         return None
-    href = ""
-    if title_node and title_node.name == "a":
-        href = title_node.get("href", "")
-    if not href:
-        for a in container.find_all("a", href=True):
-            if re.search(r"/car/", a["href"]) or ref.lower() in a["href"].lower():
-                href = a["href"]
-                break
-    source_listing = urljoin(SOURCE_URL, href) if href else SOURCE_URL
+
+    title = ""
+    for element in node.find_all(["h1", "h2", "h3", "h4", "a", "strong"]):
+        candidate = clean(element.get_text(" ", strip=True))
+        if 5 <= len(candidate) <= 180 and candidate.lower() not in ("details", "view more", "read more", "contact"):
+            if len(candidate) > len(title):
+                title = candidate
+    if not title:
+        title = text[:160]
+    title = re.sub(r"\s*[|•].*$", "", title).strip()
+
+    year = first_match(text, [r"(?:Year|Model Year)\s*[:：-]?\s*((?:19|20)\d{2})", r"\b((?:19|20)\d{2})\s+(?=[A-Z])"])
+    mileage = first_match(text, [r"(?:Mileage|Odometer)\s*[:：-]?\s*([\d,]+\s*(?:km|kms|mi|miles)?)", r"\b([\d,]+\s*(?:km|kms|mi|miles))\b"])
+    color = first_match(text, [r"(?:Color|Colour|Exterior)\s*[:：-]?\s*([A-Za-z][A-Za-z /-]{1,24})"])
+
+    make, model = "Vehicle", title
+    title_match = re.search(r"(?:(?:19|20)\d{2}\s+)?([A-Z][A-Za-z-]+)\s+([A-Z0-9][A-Za-z0-9 /-]{1,60})", title)
+    if title_match:
+        make, model = title_match.group(1), title_match.group(2).strip(" -")
+
+    source_link = ""
+    for anchor in node.find_all("a", href=True):
+        absolute = urljoin(SOURCE_URL, anchor["href"].strip())
+        if urlparse(absolute).netloc.endswith("csojapan.com") and not absolute.endswith("#"):
+            source_link = absolute
+            break
+
     return {
-        "ref": ref,
-        "make": make.title() if make.isupper() else make,
-        "model": model.title() if model.isupper() else model,
-        "year": year_value,
-        "mileage": mileage.group(1).replace(" ", "") if mileage else "Not listed",
-        "color": color.group(1).strip() if color else "Not listed",
+        "ref": source_link.rstrip("/").split("/")[-1] if source_link else "",
+        "make": make,
+        "model": model or "View source listing",
+        "year": year or "Not listed",
+        "mileage": mileage or "Not listed",
+        "color": color or "Not listed",
         "images": images,
         "image": images[0],
-        "sourceUrl": source_listing
+        "sourceUrl": source_link or SOURCE_URL
     }
 
 def main():
     if not allowed_by_robots(SOURCE_URL):
-        raise RuntimeError("robots.txt does not permit this fetch. No feed was changed.")
-    response = requests.get(SOURCE_URL, headers={"User-Agent": USER_AGENT, "Accept": "text/html"}, timeout=40)
-    response.raise_for_status()
+        raise RuntimeError("robots.txt does not permit this fetch. Existing feed left unchanged.")
+    response = requests.get(SOURCE_URL, headers=HEADERS, timeout=40)
     if response.status_code == 202 or "awsWafCookieDomainList" in response.text:
-        print("BE FORWARD returned an AWS WAF browser challenge to GitHub Actions. No challenge bypass will be attempted; keeping the last valid feed unchanged.")
+        print("CSO Japan returned a browser challenge. No challenge bypass will be attempted; existing feed left unchanged.")
         return
-    if len(response.text) < 10000:
-        preview = re.sub(r"\\s+", " ", response.text[:600])
-        print(f"BE FORWARD response: HTTP {response.status_code}; final URL: {response.url}; body length: {len(response.text)}; preview: {preview}")
-        raise RuntimeError("Source returned an unexpectedly small page; refusing to replace feed.")
+    response.raise_for_status()
+    if len(response.text) < 5000:
+        raise RuntimeError(f"Source returned an unexpectedly small page ({len(response.text)} bytes); existing feed left unchanged.")
+
     soup = BeautifulSoup(response.text, "html.parser")
-    found, seen = [], set()
-    for marker in soup.find_all(string=re.compile(r"Ref\s*No\.?", re.I)):
-        node = marker.parent
-        for _ in range(7):
-            if not node or not getattr(node, "parent", None):
-                break
-            candidate = parse_listing(node)
-            if candidate:
-                if candidate["ref"] not in seen:
-                    found.append(candidate)
-                    seen.add(candidate["ref"])
+    candidates = []
+    for node in soup.find_all(["article", "li"]):
+        if node.find("img"):
+            candidates.append(node)
+    for img in soup.find_all("img"):
+        node = img
+        for _ in range(5):
+            if not getattr(node, "parent", None):
                 break
             node = node.parent
-    if len(found) < 3:
-        raise RuntimeError(f"Only {len(found)} valid vehicle cards were parsed; refusing to publish a partial/incorrect feed.")
+            if node.name in ("article", "li"):
+                break
+        if node and node not in candidates:
+            candidates.append(node)
+
+    vehicles, seen = [], set()
+    for node in candidates:
+        item = parse_card(node)
+        if not item:
+            continue
+        identity = item["sourceUrl"] if item["sourceUrl"] != SOURCE_URL else item["image"]
+        if identity in seen:
+            continue
+        seen.add(identity)
+        vehicles.append(item)
+
+    if len(vehicles) < 3:
+        preview = clean(soup.get_text(" ", strip=True)[:700])
+        raise RuntimeError(f"Only {len(vehicles)} vehicle cards identified; refusing to publish uncertain data. Page preview: {preview}")
+
     payload = {
         "source": SOURCE_URL,
-        "sourceName": "BE FORWARD",
+        "sourceName": SOURCE_NAME,
         "updatedAt": datetime.now(timezone.utc).isoformat(),
-        "count": len(found),
-        "vehicles": found
+        "count": len(vehicles),
+        "vehicles": vehicles
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    print(f"Saved {len(found)} vehicle listings to {OUT}")
+    with open(OUT, "w", encoding="utf-8") as output:
+        json.dump(payload, output, ensure_ascii=False, indent=2)
+        output.write("\n")
+    print(f"Saved {len(vehicles)} vehicle listings from {SOURCE_NAME}.")
 
 if __name__ == "__main__":
     main()
