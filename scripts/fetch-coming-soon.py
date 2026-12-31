@@ -104,7 +104,7 @@ def parse_card(node):
 
 def main():
     if not allowed_by_robots(SOURCE_URL):
-        raise RuntimeError("robots.txt does not permit this fetch. Existing feed left unchanged.")
+        print("CSO Japan robots.txt does not permit automated fetching. Existing feed left unchanged."); return
     response = requests.get(SOURCE_URL, headers=HEADERS, timeout=40)
     if response.status_code == 202 or "awsWafCookieDomainList" in response.text:
         print("CSO Japan returned a browser challenge. No challenge bypass will be attempted; existing feed left unchanged.")
