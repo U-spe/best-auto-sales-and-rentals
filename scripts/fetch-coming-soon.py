@@ -2,7 +2,7 @@
 """Fetch public vehicle listings from CSO Japan's Guyana stock page.
 
 Respects robots.txt and fails closed on access challenges or uncertain markup.
-Images remain hosted by CSO Japan and are referenced by URL.
+Images remain hosted by CSO Japan and are referenced by URL; no embeds are used.
 """
 import json
 import os
@@ -14,7 +14,7 @@ from urllib.robotparser import RobotFileParser
 import requests
 from bs4 import BeautifulSoup
 
-SOURCE_URL = "https://new.csojapan.com/stock-location/guyana.html"
+SOURCE_URL = "https://www.csojapan.com/stock-location/guyana.html"
 SOURCE_NAME = "CSO Japan"
 USER_AGENT = "BestAutoInventoryBot/1.0 (+https://github.com/U-spe/best-auto-sales-and-rentals)"
 OUT = "data/coming-soon.json"
@@ -30,7 +30,7 @@ def allowed_by_robots(url):
     return parser.can_fetch(USER_AGENT, url)
 
 def clean(value):
-    return re.sub(r"\s+", " ", value or "").strip()
+    return re.sub(r"\\s+", " ", value or "").strip()
 
 def get_image(img):
     raw = img.get("data-src") or img.get("data-lazy-src") or img.get("data-original") or img.get("src")
@@ -72,14 +72,14 @@ def parse_card(node):
                 title = candidate
     if not title:
         title = text[:160]
-    title = re.sub(r"\s*[|•].*$", "", title).strip()
+    title = re.sub(r"\\s*[|•].*$", "", title).strip()
 
-    year = first_match(text, [r"(?:Year|Model Year)\s*[:：-]?\s*((?:19|20)\d{2})", r"\b((?:19|20)\d{2})\s+(?=[A-Z])"])
-    mileage = first_match(text, [r"(?:Mileage|Odometer)\s*[:：-]?\s*([\d,]+\s*(?:km|kms|mi|miles)?)", r"\b([\d,]+\s*(?:km|kms|mi|miles))\b"])
-    color = first_match(text, [r"(?:Color|Colour|Exterior)\s*[:：-]?\s*([A-Za-z][A-Za-z /-]{1,24})"])
+    year = first_match(text, [r"(?:Year|Model Year)\\s*[:：-]?\\s*((?:19|20)\\d{2})", r"\\b((?:19|20)\\d{2})\\s+(?=[A-Z])"])
+    mileage = first_match(text, [r"(?:Mileage|Odometer)\\s*[:：-]?\\s*([\\d,]+\\s*(?:km|kms|mi|miles)?)", r"\\b([\\d,]+\\s*(?:km|kms|mi|miles))\\b"])
+    color = first_match(text, [r"(?:Color|Colour|Exterior)\\s*[:：-]?\\s*([A-Za-z][A-Za-z /-]{1,24})"])
 
     make, model = "Vehicle", title
-    title_match = re.search(r"(?:(?:19|20)\d{2}\s+)?([A-Z][A-Za-z-]+)\s+([A-Z0-9][A-Za-z0-9 /-]{1,60})", title)
+    title_match = re.search(r"(?:(?:19|20)\\d{2}\\s+)?([A-Z][A-Za-z-]+)\\s+([A-Z0-9][A-Za-z0-9 /-]{1,60})", title)
     if title_match:
         make, model = title_match.group(1), title_match.group(2).strip(" -")
 
@@ -104,7 +104,8 @@ def parse_card(node):
 
 def main():
     if not allowed_by_robots(SOURCE_URL):
-        print("CSO Japan robots.txt does not permit automated fetching. Existing feed left unchanged."); return
+        print("CSO Japan robots.txt does not permit automated fetching. Existing feed left unchanged.")
+        return
     response = requests.get(SOURCE_URL, headers=HEADERS, timeout=40)
     if response.status_code == 202 or "awsWafCookieDomainList" in response.text:
         print("CSO Japan returned a browser challenge. No challenge bypass will be attempted; existing feed left unchanged.")
@@ -157,7 +158,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as output:
         json.dump(payload, output, ensure_ascii=False, indent=2)
-        output.write("\n")
+        output.write("\\n")
     print(f"Saved {len(vehicles)} vehicle listings from {SOURCE_NAME}.")
 
 if __name__ == "__main__":
