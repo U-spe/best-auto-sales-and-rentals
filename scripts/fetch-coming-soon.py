@@ -95,6 +95,8 @@ def main():
     response = requests.get(SOURCE_URL, headers={"User-Agent": USER_AGENT, "Accept": "text/html"}, timeout=40)
     response.raise_for_status()
     if len(response.text) < 10000:
+        preview = re.sub(r"\\s+", " ", response.text[:600])
+        print(f"BE FORWARD response: HTTP {response.status_code}; final URL: {response.url}; body length: {len(response.text)}; preview: {preview}")
         raise RuntimeError("Source returned an unexpectedly small page; refusing to replace feed.")
     soup = BeautifulSoup(response.text, "html.parser")
     found, seen = [], set()
