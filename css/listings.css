@@ -5,3 +5,25 @@
 .inv-card .img-placeholder{aspect-ratio:16/10}
 .inv-card .img-placeholder img{width:100%;height:100%;object-fit:cover}
 .inv-action:focus-visible,.btn:focus-visible,.btn-load-more:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Coming soon vehicle cards */
+.coming-soon-section{background:#fff}
+.coming-soon-total{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.coming-soon-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(16,24,32,.045);transition:transform .22s,box-shadow .22s}
+.coming-soon-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.coming-soon-image{height:220px;background:#e9eceb;position:relative;overflow:hidden}
+.coming-soon-image img{width:100%;height:100%;object-fit:cover}
+.coming-soon-ribbon{position:absolute;left:14px;top:14px;background:var(--gold);color:#17232d;padding:6px 10px;border-radius:5px;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.coming-soon-info{padding:19px}
+.coming-soon-info h3{font:800 18px/1.25 'Manrope',sans-serif;margin:0 0 14px}
+.coming-soon-specs{display:grid;grid-template-columns:1fr 1fr;gap:11px 14px}
+.coming-soon-spec{border-top:1px solid var(--line);padding-top:8px;min-width:0}
+.coming-soon-spec span{display:block;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.coming-soon-spec strong{display:block;font-size:13px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}
+.coming-soon-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px;padding-top:14px;border-top:1px solid var(--line)}
+.coming-soon-price{font-size:11px;color:var(--muted);font-weight:700}
+.coming-soon-enquire{font-size:11px;font-weight:800;color:var(--gold-dark)}
+.coming-soon-source{font-size:11px;color:var(--muted);margin:28px 0 0;text-align:center}
+.coming-soon-source a{color:var(--gold-dark);font-weight:800;text-decoration:underline}
+.coming-soon-loading{grid-column:1/-1;padding:40px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+@media(max-width:720px){.coming-soon-image{height:205px}.coming-soon-total{white-space:normal}}
