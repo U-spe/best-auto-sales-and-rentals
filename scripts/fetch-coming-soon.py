@@ -5,7 +5,7 @@ Images are referenced by their original source URLs and are not copied/re-hosted
 The script checks robots.txt, uses a descriptive user agent, and fails closed on
 blocking/markup changes so an empty feed never replaces a valid previous feed.
 """
-import json, os, re, sys, time
+import json, os, re
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlparse
 from urllib.robotparser import RobotFileParser
