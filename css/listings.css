@@ -27,3 +27,47 @@
 .coming-soon-source a{color:var(--gold-dark);font-weight:800;text-decoration:underline}
 .coming-soon-loading{grid-column:1/-1;padding:40px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
 @media(max-width:720px){.coming-soon-image{height:205px}.coming-soon-total{white-space:normal}}
+
+
+/* Coming soon numbered pagination */
+.coming-soon-pagination{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:6px;
+ margin:30px auto 0;
+}
+.coming-soon-page{
+ min-width:36px;
+ height:36px;
+ padding:0 10px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:#fff;
+ color:var(--text,#17232d);
+ font:700 12px/1 inherit;
+ cursor:pointer;
+ transition:background .18s,border-color .18s,color .18s,transform .18s;
+}
+.coming-soon-page:hover{
+ border-color:var(--gold);
+ transform:translateY(-1px);
+}
+.coming-soon-page.is-active{
+ background:var(--gold);
+ border-color:var(--gold);
+ color:#17232d;
+}
+.coming-soon-page:focus-visible{
+ outline:3px solid var(--gold);
+ outline-offset:3px;
+}
+.coming-soon-page-arrow{
+ font-size:18px;
+}
+.coming-soon-image.image-unavailable{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
