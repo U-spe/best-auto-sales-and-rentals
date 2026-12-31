@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", async () => {
  const total=document.getElementById("coming-soon-total");
  if(!grid)return;
 
- const PAGE_SIZE=20;
+ const PAGE_SIZE=21;
  let currentPage=1;
  let vehicles=[];
 
