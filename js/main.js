@@ -8,4 +8,13 @@ document.addEventListener("DOMContentLoaded",()=>{
  const header=document.getElementById("header");
  const update=()=>{if(header)header.classList.toggle("is-scrolled",window.scrollY>20)};
  update();window.addEventListener("scroll",update,{passive:true});
+
+
+ const brandViewport=document.getElementById("brand-carousel-viewport");
+ if(brandViewport){
+  const moveBrands=direction=>{const card=brandViewport.querySelector(".brand-logo-card");const step=card?card.getBoundingClientRect().width+16:240;brandViewport.scrollBy({left:direction*step*2,behavior:"smooth"});};
+  document.querySelector(".brand-carousel-prev")?.addEventListener("click",()=>moveBrands(-1));
+  document.querySelector(".brand-carousel-next")?.addEventListener("click",()=>moveBrands(1));
+ }
+
 });
