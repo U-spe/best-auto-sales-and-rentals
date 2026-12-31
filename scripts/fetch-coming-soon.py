@@ -94,6 +94,9 @@ def main():
         raise RuntimeError("robots.txt does not permit this fetch. No feed was changed.")
     response = requests.get(SOURCE_URL, headers={"User-Agent": USER_AGENT, "Accept": "text/html"}, timeout=40)
     response.raise_for_status()
+    if response.status_code == 202 or "awsWafCookieDomainList" in response.text:
+        print("BE FORWARD returned an AWS WAF browser challenge to GitHub Actions. No challenge bypass will be attempted; keeping the last valid feed unchanged.")
+        return
     if len(response.text) < 10000:
         preview = re.sub(r"\\s+", " ", response.text[:600])
         print(f"BE FORWARD response: HTTP {response.status_code}; final URL: {response.url}; body length: {len(response.text)}; preview: {preview}")
