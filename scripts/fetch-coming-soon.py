@@ -30,7 +30,7 @@ def allowed_by_robots(url):
     return parser.can_fetch(USER_AGENT, url)
 
 def clean(value):
-    return re.sub(r"\\s+", " ", value or "").strip()
+    return re.sub(r"\s+", " ", value or "").strip()
 
 def get_image(img):
     raw = img.get("data-src") or img.get("data-lazy-src") or img.get("data-original") or img.get("src")
@@ -72,14 +72,14 @@ def parse_card(node):
                 title = candidate
     if not title:
         title = text[:160]
-    title = re.sub(r"\\s*[|•].*$", "", title).strip()
+    title = re.sub(r"\s*[|•].*$", "", title).strip()
 
-    year = first_match(text, [r"(?:Year|Model Year)\\s*[:：-]?\\s*((?:19|20)\\d{2})", r"\\b((?:19|20)\\d{2})\\s+(?=[A-Z])"])
-    mileage = first_match(text, [r"(?:Mileage|Odometer)\\s*[:：-]?\\s*([\\d,]+\\s*(?:km|kms|mi|miles)?)", r"\\b([\\d,]+\\s*(?:km|kms|mi|miles))\\b"])
-    color = first_match(text, [r"(?:Color|Colour|Exterior)\\s*[:：-]?\\s*([A-Za-z][A-Za-z /-]{1,24})"])
+    year = first_match(text, [r"(?:Year|Model Year)\s*[:：-]?\s*((?:19|20)\d{2})", r"\b((?:19|20)\d{2})\s+(?=[A-Z])"])
+    mileage = first_match(text, [r"(?:Mileage|Odometer)\s*[:：-]?\s*([\d,]+\s*(?:km|kms|mi|miles)?)", r"\b([\d,]+\s*(?:km|kms|mi|miles))\b"])
+    color = first_match(text, [r"(?:Color|Colour|Exterior)\s*[:：-]?\s*([A-Za-z][A-Za-z /-]{1,24})"])
 
     make, model = "Vehicle", title
-    title_match = re.search(r"(?:(?:19|20)\\d{2}\\s+)?([A-Z][A-Za-z-]+)\\s+([A-Z0-9][A-Za-z0-9 /-]{1,60})", title)
+    title_match = re.search(r"(?:(?:19|20)\d{2}\s+)?([A-Z][A-Za-z-]+)\s+([A-Z0-9][A-Za-z0-9 /-]{1,60})", title)
     if title_match:
         make, model = title_match.group(1), title_match.group(2).strip(" -")
 
@@ -158,7 +158,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as output:
         json.dump(payload, output, ensure_ascii=False, indent=2)
-        output.write("\\n")
+        output.write("\n")
     print(f"Saved {len(vehicles)} vehicle listings from {SOURCE_NAME}.")
 
 if __name__ == "__main__":
