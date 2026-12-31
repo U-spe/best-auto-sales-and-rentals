@@ -146,6 +146,15 @@ def main():
 
     if len(vehicles) < 3:
         preview = clean(soup.get_text(" ", strip=True)[:700])
+        print("DEBUG SCRIPT SOURCES:", [urljoin(SOURCE_URL, s.get("src")) for s in soup.find_all("script", src=True)])
+        for script in soup.find_all("script"):
+            body = script.string or script.get_text(" ", strip=True)
+            if body and any(term in body.lower() for term in ("ajax", "stock", "vehicle", "inventory", "api")):
+                print("DEBUG INLINE SCRIPT:", body[:5000])
+        for node in soup.find_all(["div", "section", "ul", "table"]):
+            ident = " ".join([node.get("id", ""), " ".join(node.get("class", []))]).lower()
+            if any(term in ident for term in ("stock", "vehicle", "inventory", "car", "product")):
+                print("DEBUG INVENTORY NODE:", ident, clean(node.get_text(" ", strip=True))[:1000])
         raise RuntimeError(f"Only {len(vehicles)} vehicle cards identified; refusing to publish uncertain data. Page preview: {preview}")
 
     payload = {
