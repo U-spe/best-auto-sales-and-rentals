@@ -1,49 +1,61 @@
 #!/usr/bin/env python3
-"""Fetch public vehicle listings from CSO Japan's Guyana stock page.
+"""Fetch CSO Japan Guyana stock thumbnails and public vehicle details.
 
-Respects robots.txt and fails closed on access challenges or uncertain markup.
-Images remain hosted by CSO Japan and are referenced by URL; no embeds are used.
+The scraper obeys robots.txt, uses the public listing pages only, and never
+embeds CSO Japan pages. Vehicle photos are referenced as ordinary image URLs.
 """
 import json
 import os
 import re
+import time
 from datetime import datetime, timezone
-from urllib.parse import urljoin, urlparse
-from urllib.robotparser import RobotFileParser
+from urllib.parse import urljoin, urlparse, parse_qs
 
 import requests
 from bs4 import BeautifulSoup
+from urllib.robotparser import RobotFileParser
 
 SOURCE_URL = "https://www.csojapan.com/stock-location/guyana.html"
 SOURCE_NAME = "CSO Japan"
 USER_AGENT = "BestAutoInventoryBot/1.0 (+https://github.com/U-spe/best-auto-sales-and-rentals)"
 OUT = "data/coming-soon.json"
-HEADERS = {"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9"}
+HEADERS = {
+    "User-Agent": USER_AGENT,
+    "Accept": "text/html,application/xhtml+xml",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+SESSION = requests.Session()
+SESSION.headers.update(HEADERS)
 
-def allowed_by_robots(url):
-    robots_url = urljoin(url, "/robots.txt")
-    response = requests.get(robots_url, headers=HEADERS, timeout=25)
-    response.raise_for_status()
-    parser = RobotFileParser()
-    parser.set_url(robots_url)
-    parser.parse(response.text.splitlines())
-    return parser.can_fetch(USER_AGENT, url)
 
 def clean(value):
     return re.sub(r"\s+", " ", value or "").strip()
 
-def get_image(img):
-    raw = img.get("data-src") or img.get("data-lazy-src") or img.get("data-original") or img.get("src")
-    if not raw and img.get("srcset"):
-        raw = img["srcset"].split(",")[0].strip().split(" ")[0]
-    if not raw:
-        return ""
-    url = urljoin(SOURCE_URL, raw.strip())
-    if urlparse(url).scheme not in ("http", "https"):
-        return ""
-    if any(x in url.lower() for x in ("logo", "icon", "flag", "placeholder", "blank.gif", "avatar")):
-        return ""
-    return url
+
+def load_robots():
+    robots_url = urljoin(SOURCE_URL, "/robots.txt")
+    response = SESSION.get(robots_url, timeout=25)
+    response.raise_for_status()
+    parser = RobotFileParser()
+    parser.set_url(robots_url)
+    parser.parse(response.text.splitlines())
+    return parser
+
+
+def fetch_page(url, robots):
+    if not robots.can_fetch(USER_AGENT, url):
+        print(f"Robots rules do not permit: {url}")
+        return None
+    response = SESSION.get(url, timeout=40)
+    if response.status_code == 202 or "awsWafCookieDomainList" in response.text:
+        print("CSO Japan returned a browser challenge. No challenge bypass attempted.")
+        return None
+    response.raise_for_status()
+    if len(response.text) < 3000:
+        print(f"Skipping unexpectedly small response: {url}")
+        return None
+    return BeautifulSoup(response.text, "html.parser")
+
 
 def first_match(text, patterns):
     for pattern in patterns:
@@ -52,147 +64,145 @@ def first_match(text, patterns):
             return clean(match.group(1)).strip(" :-|,")
     return ""
 
-def parse_card(node):
-    text = clean(node.get_text(" ", strip=True))
-    if len(text) < 12:
-        return None
-    images = []
-    for img in node.find_all("img"):
-        url = get_image(img)
-        if url and url not in images:
-            images.append(url)
-    if not images:
-        return None
 
-    title = ""
-    for element in node.find_all(["h1", "h2", "h3", "h4", "a", "strong"]):
-        candidate = clean(element.get_text(" ", strip=True))
-        if 5 <= len(candidate) <= 180 and candidate.lower() not in ("details", "view more", "read more", "contact"):
-            if len(candidate) > len(title):
-                title = candidate
-    if not title:
-        title = text[:160]
-    title = re.sub(r"\s*[|•].*$", "", title).strip()
+def listing_pages(first_soup):
+    pages = {1}
+    for anchor in first_soup.find_all("a", href=True):
+        absolute = urljoin(SOURCE_URL, anchor["href"])
+        if urlparse(absolute).netloc != urlparse(SOURCE_URL).netloc:
+            continue
+        if urlparse(absolute).path != urlparse(SOURCE_URL).path:
+            continue
+        page_value = parse_qs(urlparse(absolute).query).get("page", [""])[0]
+        if page_value.isdigit():
+            pages.add(int(page_value))
+    if len(pages) == 1:
+        return [1]
+    last_page = min(max(pages), 100)
+    return list(range(1, last_page + 1))
 
-    year = first_match(text, [r"(?:Year|Model Year)\s*[:：-]?\s*((?:19|20)\d{2})", r"\b((?:19|20)\d{2})\s+(?=[A-Z])"])
-    mileage = first_match(text, [r"(?:Mileage|Odometer)\s*[:：-]?\s*([\d,]+\s*(?:km|kms|mi|miles)?)", r"\b([\d,]+\s*(?:km|kms|mi|miles))\b"])
-    color = first_match(text, [r"(?:Color|Colour|Exterior)\s*[:：-]?\s*([A-Za-z][A-Za-z /-]{1,24})"])
 
-    make, model = "Vehicle", title
-    title_match = re.search(r"(?:(?:19|20)\d{2}\s+)?([A-Z][A-Za-z-]+)\s+([A-Z0-9][A-Za-z0-9 /-]{1,60})", title)
-    if title_match:
-        make, model = title_match.group(1), title_match.group(2).strip(" -")
+def parse_vehicle_images(soup, page_url):
+    vehicles = []
+    seen = set()
 
-    source_link = ""
-    for anchor in node.find_all("a", href=True):
-        absolute = urljoin(SOURCE_URL, anchor["href"].strip())
-        if urlparse(absolute).netloc.endswith("csojapan.com") and not absolute.endswith("#"):
-            source_link = absolute
-            break
-
-    return {
-        "ref": source_link.rstrip("/").split("/")[-1] if source_link else "",
-        "make": make,
-        "model": model or "View source listing",
-        "year": year or "Not listed",
-        "mileage": mileage or "Not listed",
-        "color": color or "Not listed",
-        "images": images,
-        "image": images[0],
-        "sourceUrl": source_link or SOURCE_URL
-    }
-
-def main():
-    if not allowed_by_robots(SOURCE_URL):
-        print("CSO Japan robots.txt does not permit automated fetching. Existing feed left unchanged.")
-        return
-    response = requests.get(SOURCE_URL, headers=HEADERS, timeout=40)
-    if response.status_code == 202 or "awsWafCookieDomainList" in response.text:
-        print("CSO Japan returned a browser challenge. No challenge bypass will be attempted; existing feed left unchanged.")
-        return
-    response.raise_for_status()
-    if len(response.text) < 5000:
-        raise RuntimeError(f"Source returned an unexpectedly small page ({len(response.text)} bytes); existing feed left unchanged.")
-
-    soup = BeautifulSoup(response.text, "html.parser")
-    candidates = []
     for img in soup.find_all("img"):
+        raw_image = img.get("data-src") or img.get("data-lazy-src") or img.get("src")
+        if not raw_image:
+            continue
+        image_url = urljoin(page_url, raw_image.strip())
+        if "/stock_images/" not in urlparse(image_url).path:
+            continue
+
+        stock_match = re.search(r"/stock_images/(\d+)/", urlparse(image_url).path)
+        if not stock_match:
+            continue
+        stock_id = stock_match.group(1)
+        if stock_id in seen:
+            continue
+
+        alt = clean(img.get("alt"))
+        if "/" not in alt:
+            continue
+        make, model_year = [clean(part) for part in alt.split("/", 1)]
+        year_match = re.search(r"\b((?:19|20)\d{2})\b", model_year)
+        year = year_match.group(1) if year_match else "Not listed"
+        model = clean(model_year[:year_match.start()]) if year_match else model_year
+        if not make or not model:
+            continue
+
+        source_url = ""
+        card_text = ""
         node = img
-        chosen = None
-        for _ in range(9):
+        for _ in range(8):
             if not getattr(node, "parent", None):
                 break
             node = node.parent
-            if node.name not in ("article", "li", "div", "section"):
+            if not hasattr(node, "find_all"):
                 continue
-            card_text = clean(node.get_text(" ", strip=True))
-            has_link = node.find("a", href=True) is not None
-            if has_link and 30 <= len(card_text) <= 900:
-                chosen = node
+            for anchor in node.find_all("a", href=True):
+                href = urljoin(page_url, anchor["href"].strip())
+                if "/stock-specs/" in urlparse(href).path and f"cso{stock_id}" in href.lower():
+                    source_url = href
+                    break
+            candidate_text = clean(node.get_text(" ", strip=True))
+            if source_url and 15 <= len(candidate_text) <= 900:
+                card_text = candidate_text
                 break
-        if chosen is not None and chosen not in candidates:
-            candidates.append(chosen)
 
-    vehicles, seen = [], set()
-    for node in candidates:
-        item = parse_card(node)
-        if not item:
-            continue
-        identity = item["sourceUrl"] if item["sourceUrl"] != SOURCE_URL else item["image"]
-        if identity in seen:
-            continue
-        seen.add(identity)
-        vehicles.append(item)
+        if not source_url:
+            for anchor in soup.find_all("a", href=True):
+                href = urljoin(page_url, anchor["href"].strip())
+                if "/stock-specs/" in urlparse(href).path and f"cso{stock_id}" in href.lower():
+                    source_url = href
+                    break
 
+        mileage = first_match(card_text, [
+            r"(?:Mileage|Odometer)\s*[:：-]?\s*([\d,]+(?:\.\d+)?\s*(?:km|kms|mi|miles)?)",
+            r"\b([\d,]+(?:\.\d+)?\s*(?:km|kms|mi|miles))\b",
+        ])
+        color = first_match(card_text, [
+            r"(?:Color|Colour|Exterior)\s*[:：-]?\s*([A-Za-z][A-Za-z /-]{1,24})",
+        ])
+
+        seen.add(stock_id)
+        vehicles.append({
+            "ref": stock_id,
+            "make": make,
+            "model": model,
+            "year": year,
+            "mileage": mileage or "Not listed",
+            "color": color or "Not listed",
+            "images": [image_url],
+            "image": image_url,
+            "sourceUrl": source_url or SOURCE_URL,
+        })
+
+    return vehicles
+
+
+def main():
+    robots = load_robots()
+    if not robots.can_fetch(USER_AGENT, SOURCE_URL):
+        print("CSO Japan robots.txt does not permit automated fetching. Existing feed left unchanged.")
+        return
+
+    first_soup = fetch_page(SOURCE_URL, robots)
+    if first_soup is None:
+        print("Could not read the CSO Japan stock page. Existing feed left unchanged.")
+        return
+
+    pages = listing_pages(first_soup)
+    vehicles_by_ref = {}
+
+    for page_number in pages:
+        page_url = SOURCE_URL if page_number == 1 else f"{SOURCE_URL}?page={page_number}"
+        soup = first_soup if page_number == 1 else fetch_page(page_url, robots)
+        if soup is None:
+            continue
+        for vehicle in parse_vehicle_images(soup, page_url):
+            vehicles_by_ref[vehicle["ref"]] = vehicle
+        if page_number != pages[-1]:
+            time.sleep(1.0)
+
+    vehicles = list(vehicles_by_ref.values())
     if len(vehicles) < 3:
-        preview = clean(soup.get_text(" ", strip=True)[:700])
-        print("DEBUG STOCK LINKS:", [(a.get("href"), clean(a.get_text(" ", strip=True)), a.get("title"), [(im.get("src"), im.get("alt")) for im in a.find_all("img")]) for a in soup.find_all("a", href=True) if "/stock-specs/" in a.get("href", "")][:40])
-        print("DEBUG STOCK IMAGES:", [img.attrs for img in soup.find_all("img") if "/stock_images/" in (img.get("src") or "")][:40])
-        print("DEBUG IMAGE COUNT:", len(soup.find_all("img")))
-        print("DEBUG IMAGE EXAMPLES:", [(img.attrs, clean(img.parent.get_text(" ", strip=True))[:250]) for img in soup.find_all("img")[:15]])
-        detail_anchor = next((a for a in soup.find_all("a", href=True) if "/stock-specs/" in a.get("href", "")), None)
-        if detail_anchor:
-            detail_url = urljoin(SOURCE_URL, detail_anchor["href"])
-            print("DEBUG DETAIL URL:", detail_url, "ROBOTS:", allowed_by_robots(detail_url))
-            if allowed_by_robots(detail_url):
-                detail_response = requests.get(detail_url, headers=HEADERS, timeout=30)
-                detail_soup = BeautifulSoup(detail_response.text, "html.parser")
-                print("DEBUG DETAIL TEXT:", clean(detail_soup.get_text(" ", strip=True))[:2500])
-                detail_imgs = detail_soup.find_all("img")
-                print("DEBUG DETAIL IMAGE COUNT:", len(detail_imgs))
-                print("DEBUG DETAIL IMAGES:", [img.attrs for img in detail_imgs])
-                print("DEBUG DETAIL TABLES:", [[clean(cell.get_text(" ", strip=True)) for cell in row.find_all(["th", "td"])] for table in detail_soup.find_all("table") for row in table.find_all("tr")][:100])
-                print("DEBUG DETAIL SPECS:", [(node.name, node.get("id"), node.get("class"), clean(node.get_text(" ", strip=True))[:300]) for node in detail_soup.find_all(["div", "li", "p", "span"]) if any(term in clean(node.get_text(" ", strip=True)).lower() for term in ("mileage", "odometer", "colour", "color", "year", "grade"))][:80])
-        print("DEBUG FORMS:", [(form.get("action"), form.get("method"), [(x.get("name"), x.get("value")) for x in form.find_all(["input", "select"])]) for form in soup.find_all("form")])
-        print("DEBUG LINKS:", [urljoin(SOURCE_URL, a.get("href", "")) for a in soup.find_all("a", href=True) if any(term in a.get("href", "").lower() for term in ("stock", "search", ".php", "location"))][:100])
-        for script_tag in soup.find_all("script", src=True):
-            script_url = urljoin(SOURCE_URL, script_tag.get("src"))
-            if "csojapan.com" in urlparse(script_url).netloc and allowed_by_robots(script_url):
-                script_response = requests.get(script_url, headers=HEADERS, timeout=25)
-                print("DEBUG EXTERNAL SCRIPT:", script_url, script_response.text[:10000])
-        print("DEBUG SCRIPT SOURCES:", [urljoin(SOURCE_URL, s.get("src")) for s in soup.find_all("script", src=True)])
-        for script in soup.find_all("script"):
-            body = script.string or script.get_text(" ", strip=True)
-            if body and any(term in body.lower() for term in ("ajax", "stock", "vehicle", "inventory", "api")):
-                print("DEBUG INLINE SCRIPT:", body[:5000])
-        for node in soup.find_all(["div", "section", "ul", "table"]):
-            ident = " ".join([node.get("id", ""), " ".join(node.get("class", []))]).lower()
-            if any(term in ident for term in ("stock", "vehicle", "inventory", "car", "product")):
-                print("DEBUG INVENTORY NODE:", ident, clean(node.get_text(" ", strip=True))[:1000])
-        raise RuntimeError(f"Only {len(vehicles)} vehicle cards identified; refusing to publish uncertain data. Page preview: {preview}")
+        print(f"Only {len(vehicles)} listings were safely identified. Existing feed left unchanged.")
+        return
 
     payload = {
         "source": SOURCE_URL,
         "sourceName": SOURCE_NAME,
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "count": len(vehicles),
-        "vehicles": vehicles
+        "vehicles": vehicles,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as output:
         json.dump(payload, output, ensure_ascii=False, indent=2)
         output.write("\n")
     print(f"Saved {len(vehicles)} vehicle listings from {SOURCE_NAME}.")
+
 
 if __name__ == "__main__":
     main()
