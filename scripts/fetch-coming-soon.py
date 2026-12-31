@@ -146,6 +146,13 @@ def main():
 
     if len(vehicles) < 3:
         preview = clean(soup.get_text(" ", strip=True)[:700])
+        print("DEBUG FORMS:", [(form.get("action"), form.get("method"), [(x.get("name"), x.get("value")) for x in form.find_all(["input", "select"])]) for form in soup.find_all("form")])
+        print("DEBUG LINKS:", [urljoin(SOURCE_URL, a.get("href", "")) for a in soup.find_all("a", href=True) if any(term in a.get("href", "").lower() for term in ("stock", "search", ".php", "location"))][:100])
+        for script_tag in soup.find_all("script", src=True):
+            script_url = urljoin(SOURCE_URL, script_tag.get("src"))
+            if "csojapan.com" in urlparse(script_url).netloc and allowed_by_robots(script_url):
+                script_response = requests.get(script_url, headers=HEADERS, timeout=25)
+                print("DEBUG EXTERNAL SCRIPT:", script_url, script_response.text[:10000])
         print("DEBUG SCRIPT SOURCES:", [urljoin(SOURCE_URL, s.get("src")) for s in soup.find_all("script", src=True)])
         for script in soup.find_all("script"):
             body = script.string or script.get_text(" ", strip=True)
