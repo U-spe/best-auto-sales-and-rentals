@@ -1,0 +1,40 @@
+name: Update coming soon vehicle feed
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */12 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coming-soon-feed
+  cancel-in-progress: false
+
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scraper dependencies
+        run: python -m pip install requests beautifulsoup4
+      - name: Fetch public stocklist data
+        run: python scripts/fetch-coming-soon.py
+      - name: Commit updated vehicle feed
+        run: |
+          if git diff --quiet -- data/coming-soon.json; then
+            echo "No inventory changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/coming-soon.json
+          git commit -m "update upcoming vehicle listings"
+          git push
