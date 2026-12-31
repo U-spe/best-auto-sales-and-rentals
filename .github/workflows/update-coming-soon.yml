@@ -2,6 +2,10 @@ name: Update coming soon vehicle feed
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/fetch-coming-soon.py"
+      - ".github/workflows/update-coming-soon.yml"
   schedule:
     - cron: "17 */12 * * *"
 
