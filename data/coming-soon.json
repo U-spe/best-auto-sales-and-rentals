@@ -1,8 +1,8 @@
 {
   "source": "https://www.csojapan.com/stock-location/guyana.html",
   "sourceName": "CSO Japan",
-  "updatedAt": "2027-01-01T07:08:19.324784+00:00",
-  "count": 768,
+  "updatedAt": "2027-01-01T19:58:56.282423+00:00",
+  "count": 767,
   "vehicles": [
     {
       "ref": "73367",
@@ -5255,19 +5255,6 @@
       ],
       "image": "https://www.csojapan.com/stock_images/72325/a.webp",
       "sourceUrl": "https://www.csojapan.com/stock-specs/used-honda-cr-v-2019-cso72325.html"
-    },
-    {
-      "ref": "72314",
-      "make": "Honda",
-      "model": "Vezel",
-      "year": "2016",
-      "mileage": "Not listed",
-      "color": "White",
-      "images": [
-        "https://www.csojapan.com/stock_images/72314/a.webp"
-      ],
-      "image": "https://www.csojapan.com/stock_images/72314/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-specs/used-honda-vezel-2016-cso72314.html"
     },
     {
       "ref": "72313",
