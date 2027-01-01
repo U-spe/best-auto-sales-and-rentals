@@ -1,8 +1,8 @@
 {
   "source": "https://www.csojapan.com/stock-location/guyana.html",
   "sourceName": "CSO Japan",
-  "updatedAt": "2026-12-31T15:44:55.021602+00:00",
-  "count": 771,
+  "updatedAt": "2027-01-01T07:08:19.324784+00:00",
+  "count": 768,
   "vehicles": [
     {
       "ref": "73367",
@@ -35,26 +35,26 @@
       "make": "Isuzu",
       "model": "D-MAX",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "9500",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73365/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73365/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-isuzu-d-max-2026-cso73365.html"
     },
     {
       "ref": "73364",
       "make": "Toyota",
       "model": "Hilux Travo",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "13300",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73364/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73364/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-hilux-travo-2026-cso73364.html"
     },
     {
       "ref": "73363",
@@ -191,13 +191,13 @@
       "make": "Toyota",
       "model": "Hilux Travo",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "13000",
+      "color": "Ash",
       "images": [
         "https://www.csojapan.com/stock_images/73352/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73352/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-hilux-travo-2026-cso73352.html"
     },
     {
       "ref": "73351",
@@ -465,12 +465,12 @@
       "model": "LX 700H",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Pearl",
       "images": [
         "https://www.csojapan.com/stock_images/73325/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73325/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-lexus-lx-700h-2026-cso73325.html"
     },
     {
       "ref": "73324",
@@ -478,12 +478,12 @@
       "model": "LX 700H",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73324/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73324/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-lexus-lx-700h-2026-cso73324.html"
     },
     {
       "ref": "73323",
@@ -543,12 +543,12 @@
       "model": "IM5",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Gray",
       "images": [
         "https://www.csojapan.com/stock_images/73314/73314s (1).webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73314/73314s (1).webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-mg-im5-2026-cso73314.html"
     },
     {
       "ref": "73310",
@@ -686,25 +686,25 @@
       "model": "Land Cruiser",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73288/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73288/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-2026-cso73288.html"
     },
     {
       "ref": "73287",
       "make": "Lexus",
       "model": "GX550",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "9000",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73287/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73287/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-lexus-gx550-2026-cso73287.html"
     },
     {
       "ref": "73286",
@@ -764,12 +764,12 @@
       "model": "Land Cruiser FJ",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Brown",
       "images": [
         "https://www.csojapan.com/stock_images/73282/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73282/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-fj-2026-cso73282.html"
     },
     {
       "ref": "73281",
@@ -789,13 +789,13 @@
       "make": "Lexus",
       "model": "RX 350",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "1000",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73280/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73280/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-lexus-rx-350-2026-cso73280.html"
     },
     {
       "ref": "73279",
@@ -828,13 +828,13 @@
       "make": "Toyota",
       "model": "Harrier",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "4000",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73277/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73277/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-harrier-2026-cso73277.html"
     },
     {
       "ref": "73276",
@@ -967,30 +967,17 @@
       "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-hilux-2025-cso73267.html"
     },
     {
-      "ref": "73266",
-      "make": "Toyota",
-      "model": "Hilux Travo",
-      "year": "2025",
-      "mileage": "11400",
-      "color": "White",
-      "images": [
-        "https://www.csojapan.com/stock_images/73266/a.webp"
-      ],
-      "image": "https://www.csojapan.com/stock_images/73266/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-hilux-travo-2025-cso73266.html"
-    },
-    {
       "ref": "73263",
       "make": "Toyota",
       "model": "Hilux",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73263/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73263/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-hilux-2026-cso73263.html"
     },
     {
       "ref": "73262",
@@ -998,12 +985,12 @@
       "model": "Hilux",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73262/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73262/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-hilux-2026-cso73262.html"
     },
     {
       "ref": "73261",
@@ -1115,12 +1102,12 @@
       "model": "X6",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73253/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73253/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-bmw-x6-2026-cso73253.html"
     },
     {
       "ref": "73252",
@@ -1140,26 +1127,26 @@
       "make": "Toyota",
       "model": "Land Cruiser 250",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "4000",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73251/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73251/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-250-2026-cso73251.html"
     },
     {
       "ref": "73250",
       "make": "Toyota",
       "model": "Land Cruiser 250",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "9000",
+      "color": "Gray",
       "images": [
         "https://www.csojapan.com/stock_images/73250/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73250/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-250-2026-cso73250.html"
     },
     {
       "ref": "73249",
@@ -1179,13 +1166,13 @@
       "make": "Toyota",
       "model": "Land Cruiser FJ",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "2100",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73248/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73248/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-fj-2026-cso73248.html"
     },
     {
       "ref": "73247",
@@ -1271,12 +1258,12 @@
       "model": "Land Cruiser",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Pearl",
       "images": [
         "https://www.csojapan.com/stock_images/73240/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73240/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-2026-cso73240.html"
     },
     {
       "ref": "73239",
@@ -1297,12 +1284,12 @@
       "model": "Hiace Commuter",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73238/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73238/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-hiace-commuter-2026-cso73238.html"
     },
     {
       "ref": "73237",
@@ -1310,12 +1297,12 @@
       "model": "Hiace Commuter",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73237/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73237/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-hiace-commuter-2026-cso73237.html"
     },
     {
       "ref": "73236",
@@ -1336,12 +1323,12 @@
       "model": "DEFENDER",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Gray",
       "images": [
         "https://www.csojapan.com/stock_images/73235/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73235/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-land-rover-defender-2026-cso73235.html"
     },
     {
       "ref": "73234",
@@ -1349,25 +1336,25 @@
       "model": "LX 700H",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73234/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73234/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-lexus-lx-700h-2026-cso73234.html"
     },
     {
       "ref": "73233",
       "make": "Land Rover",
       "model": "DEFENDER",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "3100",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73233/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73233/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-land-rover-defender-2026-cso73233.html"
     },
     {
       "ref": "73232",
@@ -1375,12 +1362,12 @@
       "model": "Land Cruiser",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Pearl",
       "images": [
         "https://www.csojapan.com/stock_images/73232/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73232/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-2026-cso73232.html"
     },
     {
       "ref": "73231",
@@ -1388,25 +1375,25 @@
       "model": "Land Cruiser",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73231/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73231/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-2026-cso73231.html"
     },
     {
       "ref": "73230",
       "make": "Land Rover",
       "model": "DEFENDER",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "1200",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73230/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73230/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-land-rover-defender-2026-cso73230.html"
     },
     {
       "ref": "73229",
@@ -1414,12 +1401,12 @@
       "model": "CLE Class",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73229/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73229/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-mercedes-benz-cle-class-2026-cso73229.html"
     },
     {
       "ref": "73228",
@@ -1427,25 +1414,25 @@
       "model": "Land Cruiser",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73228/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73228/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-2026-cso73228.html"
     },
     {
       "ref": "73227",
       "make": "Mercedes Benz",
       "model": "V-CLASS",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "1850",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73227/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73227/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-mercedes-benz-v-class-2026-cso73227.html"
     },
     {
       "ref": "73226",
@@ -1465,13 +1452,13 @@
       "make": "Mercedes Benz",
       "model": "GLA Class",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "4150",
+      "color": "Warm White Pearl",
       "images": [
         "https://www.csojapan.com/stock_images/73225/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73225/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-mercedes-benz-gla-class-2026-cso73225.html"
     },
     {
       "ref": "73224",
@@ -1479,38 +1466,38 @@
       "model": "Q5",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73224/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73224/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-audi-q5-2026-cso73224.html"
     },
     {
       "ref": "73223",
       "make": "Land Rover",
       "model": "Range Rover",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "2700",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73223/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73223/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-land-rover-range-rover-2026-cso73223.html"
     },
     {
       "ref": "73222",
       "make": "Mercedes Benz",
       "model": "C-Class",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "1300",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73222/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73222/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-mercedes-benz-c-class-2026-cso73222.html"
     },
     {
       "ref": "73221",
@@ -1518,12 +1505,12 @@
       "model": "Carry",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73221/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73221/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-suzuki-carry-2026-cso73221.html"
     },
     {
       "ref": "73220",
@@ -1713,12 +1700,12 @@
       "model": "XC60",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73201/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73201/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-volvo-xc60-2026-cso73201.html"
     },
     {
       "ref": "73196",
@@ -1739,12 +1726,12 @@
       "model": "DEFENDER",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73195/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73195/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-land-rover-defender-2026-cso73195.html"
     },
     {
       "ref": "73194",
@@ -1752,12 +1739,12 @@
       "model": "Wrangler",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73194/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73194/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-jeep-wrangler-2026-cso73194.html"
     },
     {
       "ref": "73193",
@@ -1765,25 +1752,25 @@
       "model": "Crown Crossover",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Pearl",
       "images": [
         "https://www.csojapan.com/stock_images/73193/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73193/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-crown-crossover-2026-cso73193.html"
     },
     {
       "ref": "73192",
       "make": "BMW",
       "model": "X1",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "4000",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73192/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73192/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-bmw-x1-2026-cso73192.html"
     },
     {
       "ref": "73191",
@@ -1791,12 +1778,12 @@
       "model": "GLB Class",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73191/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73191/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-mercedes-benz-glb-class-2026-cso73191.html"
     },
     {
       "ref": "73190",
@@ -1882,12 +1869,12 @@
       "model": "V60",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Gold",
       "images": [
         "https://www.csojapan.com/stock_images/73183/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73183/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-volvo-v60-2026-cso73183.html"
     },
     {
       "ref": "73182",
@@ -1895,12 +1882,12 @@
       "model": "Hilux",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73182/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73182/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-hilux-2026-cso73182.html"
     },
     {
       "ref": "73181",
@@ -1908,12 +1895,12 @@
       "model": "CR-V",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73181/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73181/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-honda-cr-v-2026-cso73181.html"
     },
     {
       "ref": "73180",
@@ -1921,12 +1908,12 @@
       "model": "Land Cruiser 250",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Gray",
       "images": [
         "https://www.csojapan.com/stock_images/73180/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73180/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-250-2026-cso73180.html"
     },
     {
       "ref": "73179",
@@ -1934,12 +1921,12 @@
       "model": "Rav4",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Gray",
       "images": [
         "https://www.csojapan.com/stock_images/73179/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73179/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-rav4-2026-cso73179.html"
     },
     {
       "ref": "73178",
@@ -1947,12 +1934,12 @@
       "model": "Land Cruiser 250",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73178/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73178/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-250-2026-cso73178.html"
     },
     {
       "ref": "73177",
@@ -1960,12 +1947,12 @@
       "model": "Harrier",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73177/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73177/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-harrier-2026-cso73177.html"
     },
     {
       "ref": "73176",
@@ -1973,12 +1960,12 @@
       "model": "Harrier",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73176/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73176/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-harrier-2026-cso73176.html"
     },
     {
       "ref": "73175",
@@ -1986,12 +1973,12 @@
       "model": "CR-V",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Gray",
       "images": [
         "https://www.csojapan.com/stock_images/73175/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73175/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-honda-cr-v-2026-cso73175.html"
     },
     {
       "ref": "73174",
@@ -2506,25 +2493,12 @@
       "model": "Rav4",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Gray",
       "images": [
         "https://www.csojapan.com/stock_images/73111/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73111/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
-    },
-    {
-      "ref": "73110",
-      "make": "Land Rover",
-      "model": "DEFENDER",
-      "year": "2025",
-      "mileage": "4000",
-      "color": "Black Mica",
-      "images": [
-        "https://www.csojapan.com/stock_images/73110/a.webp"
-      ],
-      "image": "https://www.csojapan.com/stock_images/73110/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-specs/used-land-rover-defender-2025-cso73110.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-rav4-2026-cso73111.html"
     },
     {
       "ref": "73109",
@@ -2623,12 +2597,12 @@
       "model": "NV200",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73102/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73102/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-nissan-nv200-2026-cso73102.html"
     },
     {
       "ref": "73101",
@@ -2675,12 +2649,12 @@
       "model": "Land Cruiser FJ",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Bay Blue",
       "images": [
         "https://www.csojapan.com/stock_images/73092/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73092/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-fj-2026-cso73092.html"
     },
     {
       "ref": "73091",
@@ -2688,12 +2662,12 @@
       "model": "Land Cruiser FJ",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Pearl",
       "images": [
         "https://www.csojapan.com/stock_images/73091/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73091/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-land-cruiser-fj-2026-cso73091.html"
     },
     {
       "ref": "73090",
@@ -2805,12 +2779,12 @@
       "model": "Hilux",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73079/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73079/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-hilux-2026-cso73079.html"
     },
     {
       "ref": "73078",
@@ -2818,12 +2792,12 @@
       "model": "Hilux",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Gray",
       "images": [
         "https://www.csojapan.com/stock_images/73078/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73078/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-hilux-2026-cso73078.html"
     },
     {
       "ref": "73071",
@@ -2935,12 +2909,12 @@
       "model": "Rav4",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Black",
       "images": [
         "https://www.csojapan.com/stock_images/73051/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73051/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-rav4-2026-cso73051.html"
     },
     {
       "ref": "73050",
@@ -2948,12 +2922,12 @@
       "model": "Rav4",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Gray",
       "images": [
         "https://www.csojapan.com/stock_images/73050/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73050/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-rav4-2026-cso73050.html"
     },
     {
       "ref": "73049",
@@ -2961,12 +2935,12 @@
       "model": "Rav4",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73049/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73049/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-rav4-2026-cso73049.html"
     },
     {
       "ref": "73048",
@@ -2974,12 +2948,12 @@
       "model": "Rav4",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "White",
       "images": [
         "https://www.csojapan.com/stock_images/73048/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73048/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-rav4-2026-cso73048.html"
     },
     {
       "ref": "73047",
@@ -2987,12 +2961,12 @@
       "model": "Rav4",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Brown",
       "images": [
         "https://www.csojapan.com/stock_images/73047/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73047/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-rav4-2026-cso73047.html"
     },
     {
       "ref": "73046",
@@ -3000,12 +2974,12 @@
       "model": "Rav4",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Gray",
       "images": [
         "https://www.csojapan.com/stock_images/73046/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/73046/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-rav4-2026-cso73046.html"
     },
     {
       "ref": "73044",
@@ -3351,12 +3325,12 @@
       "model": "460 4WD",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Red",
       "images": [
         "https://www.csojapan.com/stock_images/72980/a1.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/72980/a1.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-massive-460-4wd-2026-cso72980.html"
     },
     {
       "ref": "72979",
@@ -3364,12 +3338,12 @@
       "model": "MFT-4105 4WD",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Red",
       "images": [
         "https://www.csojapan.com/stock_images/72979/a1.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/72979/a1.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-massive-mft-4105-4wd-2026-cso72979.html"
     },
     {
       "ref": "72973",
@@ -3480,13 +3454,13 @@
       "make": "Mitsubishi",
       "model": "Canter",
       "year": "2026",
-      "mileage": "Not listed",
-      "color": "Not listed",
+      "mileage": "330",
+      "color": "Gray",
       "images": [
         "https://www.csojapan.com/stock_images/72948/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/72948/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-mitsubishi-canter-2026-cso72948.html"
     },
     {
       "ref": "72947",
@@ -3669,19 +3643,6 @@
       ],
       "image": "https://www.csojapan.com/stock_images/72925/a.webp",
       "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-alphard-2016-cso72925.html"
-    },
-    {
-      "ref": "72921",
-      "make": "Toyota",
-      "model": "Corolla Fielder",
-      "year": "2017",
-      "mileage": "Not listed",
-      "color": "White",
-      "images": [
-        "https://www.csojapan.com/stock_images/72921/a.webp"
-      ],
-      "image": "https://www.csojapan.com/stock_images/72921/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-specs/used-toyota-corolla-fielder-2017-cso72921.html"
     },
     {
       "ref": "72920",
@@ -4872,12 +4833,12 @@
       "model": "3CX Backhoe Loader",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Yellow",
       "images": [
         "https://www.csojapan.com/stock_images/72473/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/72473/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-massive-3cx-backhoe-loader-2026-cso72473.html"
     },
     {
       "ref": "72472",
@@ -4885,12 +4846,12 @@
       "model": "3CX Backhoe Loader",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Yellow",
       "images": [
         "https://www.csojapan.com/stock_images/72472/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/72472/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-massive-3cx-backhoe-loader-2026-cso72472.html"
     },
     {
       "ref": "72471",
@@ -4898,12 +4859,12 @@
       "model": "3CX Backhoe Loader",
       "year": "2026",
       "mileage": "Not listed",
-      "color": "Not listed",
+      "color": "Yellow",
       "images": [
         "https://www.csojapan.com/stock_images/72471/a.webp"
       ],
       "image": "https://www.csojapan.com/stock_images/72471/a.webp",
-      "sourceUrl": "https://www.csojapan.com/stock-location/guyana.html"
+      "sourceUrl": "https://www.csojapan.com/stock-specs/used-massive-3cx-backhoe-loader-2026-cso72471.html"
     },
     {
       "ref": "72470",
